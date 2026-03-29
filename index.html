@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Excel File Website Builder</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+  </head>
+  <body>
+    <main class="container">
+      <header class="hero">
+        <h1>Build a Website from Your Excel File</h1>
+        <p>
+          Upload your spreadsheet and this page turns it into a searchable table
+          and card view.
+        </p>
+      </header>
+
+      <section class="panel">
+        <div class="controls">
+          <label class="file-input-label" for="excelFile">
+            Choose Excel or CSV
+          </label>
+          <input
+            id="excelFile"
+            type="file"
+            accept=".xlsx,.xls,.csv"
+            aria-label="Upload Excel or CSV file"
+          />
+
+          <label for="sheetSelect">Sheet:</label>
+          <select id="sheetSelect" disabled>
+            <option>Upload a file first</option>
+          </select>
+
+          <label for="searchInput">Search:</label>
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Type to filter rows..."
+            disabled
+          />
+        </div>
+
+        <div id="meta" class="meta">
+          <p>No file loaded yet.</p>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Card View</h2>
+        <div id="cardView" class="card-grid">
+          <p class="empty-state">Upload a spreadsheet to see cards.</p>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Table View</h2>
+        <div id="tableView" class="table-wrap">
+          <p class="empty-state">Upload a spreadsheet to see a table.</p>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
